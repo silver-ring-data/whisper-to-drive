@@ -1,0 +1,27 @@
+# Google OAuth
+credentials.json
+token.json
+
+# 저장된 설정 (API 키 포함)
+config.json
+
+# 환경변수
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# 임시 녹음 파일
+*.wav
+*.mp3
+*.m4a
+
+# IDE
+.vscode/
+.idea/
