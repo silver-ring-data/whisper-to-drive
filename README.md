@@ -68,7 +68,7 @@ whisper-to-drive/
 | 파일명 | 내용 |
 |---|---|
 | `YYYYMMDD_HHMMSS_transcript.txt` | 음성 원본 전사 텍스트 |
-| `YYYYMMDD_HHMMSS_summary.txt` | Gemini AI 요약본 |
+| `YYYYMMDD_HHMMSS_summary.md` | Gemini AI 요약본 (Markdown) |
 
 ---
 

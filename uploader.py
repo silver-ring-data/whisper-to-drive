@@ -34,14 +34,14 @@ def _get_service():
     return build("drive", "v3", credentials=creds)
 
 
-def upload_text(content: str, filename: str, folder_id: str) -> str:
+def upload_text(content: str, filename: str, folder_id: str, mimetype: str = "text/plain; charset=utf-8") -> str:
     """Upload text content as a file to Google Drive. Returns the file URL."""
     service = _get_service()
 
     file_metadata = {"name": filename, "parents": [folder_id]}
     media = MediaIoBaseUpload(
         io.BytesIO(content.encode("utf-8")),
-        mimetype="text/plain; charset=utf-8",
+        mimetype=mimetype,
     )
     file = service.files().create(
         body=file_metadata,

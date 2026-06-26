@@ -253,7 +253,7 @@ class App(ctk.CTk):
             self.after(0, self._log, "Google Drive에 업로드 중...")
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
             transcript_url = upload_text(transcript, f"{timestamp}_transcript.txt", folder_id)
-            summary_url = upload_text(summary, f"{timestamp}_summary.txt", folder_id)
+            summary_url = upload_text(summary, f"{timestamp}_summary.md", folder_id, mimetype="text/markdown")
 
             self.after(0, self._log, f"완료!\n  원본: {transcript_url}\n  요약: {summary_url}")
 
