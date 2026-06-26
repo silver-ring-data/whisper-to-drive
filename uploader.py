@@ -1,9 +1,10 @@
+import io
 import os
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
-from googleapiclient.http import MediaFileUpload
+from googleapiclient.http import MediaIoBaseUpload
 
 SCOPES = ["https://www.googleapis.com/auth/drive.file"]
 CREDENTIALS_PATH = os.path.join(os.path.dirname(__file__), "credentials.json")
@@ -37,22 +38,16 @@ def upload_text(content: str, filename: str, folder_id: str) -> str:
     """Upload text content as a file to Google Drive. Returns the file URL."""
     service = _get_service()
 
-    import tempfile
-    with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False,
-                                     encoding="utf-8") as tmp:
-        tmp.write(content)
-        tmp_path = tmp.name
-
-    try:
-        file_metadata = {"name": filename, "parents": [folder_id]}
-        media = MediaFileUpload(tmp_path, mimetype="text/plain; charset=utf-8")
-        file = service.files().create(
-            body=file_metadata,
-            media_body=media,
-            fields="id, webViewLink"
-        ).execute()
-    finally:
-        os.unlink(tmp_path)
+    file_metadata = {"name": filename, "parents": [folder_id]}
+    media = MediaIoBaseUpload(
+        io.BytesIO(content.encode("utf-8")),
+        mimetype="text/plain; charset=utf-8",
+    )
+    file = service.files().create(
+        body=file_metadata,
+        media_body=media,
+        fields="id, webViewLink",
+    ).execute()
 
     return file.get("webViewLink", "")
 

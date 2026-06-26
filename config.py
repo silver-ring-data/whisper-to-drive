@@ -8,6 +8,9 @@ DEFAULT_CONFIG = {
     "last_recording_mode": "mic",
     "whisper_model": "small",
     "language": "ko",
+    "theme": "dark",
+    "summary_topic": "",
+    "summary_level": "보통",
 }
 
 

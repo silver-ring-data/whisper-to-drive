@@ -1,8 +1,10 @@
 faster-whisper
 sounddevice
+pyaudiowpatch
 soundfile
 numpy
-google-generativeai
+google-genai
 google-api-python-client
 google-auth-httplib2
 google-auth-oauthlib
+customtkinter
