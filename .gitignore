@@ -17,6 +17,9 @@ build/
 .venv/
 venv/
 
+# 변환/요약 결과 (회의 내용 포함)
+output/
+
 # 임시 녹음 파일
 *.wav
 *.mp3
