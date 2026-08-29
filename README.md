@@ -70,6 +70,8 @@ whisper-to-drive/
 | `YYYYMMDD_HHMMSS_transcript.txt` | 음성 원본 전사 텍스트 |
 | `YYYYMMDD_HHMMSS_summary.md` | Gemini AI 요약본 (Markdown) |
 
+두 파일은 Google Drive 업로드 전에 **로컬 `output/` 폴더에 먼저 저장**됩니다. 업로드가 실패해도 결과가 남습니다.
+
 ---
 
 ## 개발자용 — 소스에서 실행하기
@@ -108,6 +110,18 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
+### 재처리 — 업로드에 실패했을 때
+
+녹음은 됐는데 변환·요약·업로드 중에 실패한 경우, 녹음부터 다시 하지 않고 임시 폴더의 wav 를 재처리합니다.
+
+```bash
+python reprocess.py                  # 가장 최근 녹음 파일 자동 선택
+python reprocess.py path/to/file.wav # 특정 파일 지정
+python reprocess.py --upload         # 변환 후 Drive 업로드까지
+```
+
+Google 인증 토큰이 만료된 경우(OAuth 동의 화면이 '테스트' 상태면 7일 후) 브라우저 인증 창이 다시 열립니다.
+
 ### .exe 빌드
 
 ```bash
@@ -139,8 +153,10 @@ whisper-to-drive/
 ├── transcriber.py    # Whisper 음성 변환
 ├── summarizer.py     # Gemini AI 요약
 ├── uploader.py       # Google Drive 업로드
+├── reprocess.py      # 녹음 파일 재처리 (업로드 실패 시)
 ├── config.py         # 설정 로드/저장
 ├── requirements.txt
+├── output/           # 변환·요약 결과 로컬 저장 (gitignore)
 └── credentials.json  # Google OAuth (직접 추가 필요, 커밋 금지)
 ```
 

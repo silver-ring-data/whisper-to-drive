@@ -15,6 +15,17 @@ from uploader import upload_text, get_folder_id_from_url
 
 ctk.set_default_color_theme("blue")
 
+OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
+
+
+def save_local(content: str, filename: str) -> str:
+    """업로드 실패로 결과를 잃지 않도록 항상 로컬에 먼저 저장한다."""
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    path = os.path.join(OUTPUT_DIR, filename)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+    return path
+
 
 class SettingsDialog(ctk.CTkToplevel):
     def __init__(self, parent, config: dict):
@@ -244,6 +255,11 @@ class App(ctk.CTk):
                 level=self._config.get("summary_level", "보통"),
             )
 
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            save_local(transcript, f"{timestamp}_transcript.txt")
+            save_local(summary, f"{timestamp}_summary.md")
+            self.after(0, self._log, f"로컬 저장 완료: {OUTPUT_DIR}")
+
             folder_id = self._config.get("google_drive_folder_id", "")
             if not folder_id:
                 self.after(0, self._log, "Google Drive 폴더가 설정되지 않았습니다. 설정에서 입력해주세요.")
@@ -251,7 +267,6 @@ class App(ctk.CTk):
                 return
 
             self.after(0, self._log, "Google Drive에 업로드 중...")
-            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
             transcript_url = upload_text(transcript, f"{timestamp}_transcript.txt", folder_id)
             summary_url = upload_text(summary, f"{timestamp}_summary.md", folder_id, mimetype="text/markdown")
 
@@ -264,6 +279,7 @@ class App(ctk.CTk):
 
         except Exception as e:
             self.after(0, self._log, f"오류 발생: {e}")
+            self.after(0, self._log, f"변환/요약 결과가 있다면 {OUTPUT_DIR} 폴더에 저장되어 있습니다.")
         finally:
             self.after(0, self._reset_button)
 
